@@ -24,8 +24,7 @@ pipeline{
         stage ('save war') {
             steps {
                 echo 'saving war file for worker2'
-                stash name: 'hello-war'
-                includes: 'target/hello.war'
+                stash(name: 'hello-war', includes: 'target/hello.war')
             }
         }
         stage ('Deploy to worker1') {
